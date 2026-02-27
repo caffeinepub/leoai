@@ -1,0 +1,105 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-apply-a-dark-black-visual-theme-across-the-entire-app-with-the-name-leoai-prominently-displayed-use-deep-black-backgrounds-0a0a0a-111111-bright-accent-colors-cyan-or-green-neon-tones-modern-monospace-or-futuristic-typography-and-a-consistent-layout-with-a-sidebar-header-and-main-content-area",
+      "featureTitle": "Apply a dark black visual theme across the entire app with the name 'LEOAI' prominently displayed. Use deep black backgrounds (#0a0a0a, #111111), bright accent colors (cyan or green neon tones), modern monospace or futuristic typography, and a consistent layout with a sidebar, header, and main content area.",
+      "files": [
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-login-screen-that-is-shown-before-any-other-content-the-login-form-must-have-a-username-field-and-a-password-field-access-is-only-granted-when-the-user-enters-username-leosebastin2009-and-password-leo-8941-show-an-error-message-on-invalid-credentials-store-the-authenticated-session-in-frontend-state-so-the-user-stays-logged-in-during-the-session",
+      "featureTitle": "Implement a login screen that is shown before any other content. The login form must have a username field and a password field. Access is only granted when the user enters username 'Leosebastin2009' and password 'Leo@8941'. Show an error message on invalid credentials. Store the authenticated session in frontend state so the user stays logged in during the session.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/LoginScreen.tsx",
+        "frontend/src/contexts/AuthContext.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-an-ai-chat-interface-as-the-main-content-area-the-interface-must-have-a-message-history-display-scrollable-a-text-input-field-at-the-bottom-for-user-queries-and-a-send-button-the-chat-must-simulate-ai-responses-for-general-questions-coding-help-math-and-app-creation-ideas-responses-are-generated-locally-in-the-frontend-using-a-rule-based-or-template-response-system-no-external-ai-api",
+      "featureTitle": "Build an AI chat interface as the main content area. The interface must have a message history display (scrollable), a text input field at the bottom for user queries, and a send button. The chat must simulate AI responses for general questions, coding help, math, and app creation ideas. Responses are generated locally in the frontend using a rule-based or template response system (no external AI API).",
+      "files": [
+        "frontend/src/components/ChatInterface.tsx",
+        "frontend/src/hooks/useChat.ts",
+        "frontend/src/utils/aiSimulator.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-description-idea-input-column-or-panel-in-the-main-interface-this-panel-allows-the-user-to-write-and-save-a-description-or-idea-note-the-content-should-be-stored-in-motoko-backend-stable-storage-tied-to-the-authenticated-session-the-panel-must-be-clearly-labeled-and-editable",
+      "featureTitle": "Add a Description/Idea input column or panel in the main interface. This panel allows the user to write and save a description or idea note. The content should be stored in Motoko backend stable storage tied to the authenticated session. The panel must be clearly labeled and editable.",
+      "files": [
+        "frontend/src/components/DescriptionPanel.tsx",
+        "frontend/src/components/Layout.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-account-manager-section-accessible-from-the-sidebar-this-section-displays-the-logged-in-user-s-profile-username-leosebastin2009-and-shows-app-usage-stats-e-g-number-of-queries-sent-include-a-logout-button-in-this-section",
+      "featureTitle": "Add an Account Manager section accessible from the sidebar. This section displays the logged-in user's profile (username: Leosebastin2009), and shows app usage stats (e.g., number of queries sent). Include a logout button in this section.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AccountManager.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/hooks/useQueryStats.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.375rem;
+    --background: 0.08 0 0;
+    --foreground: 0.92 0.02 200;
+    --card: 0.11 0 0;
+    --card-foreground: 0.92 0.02 200;
+    --popover: 0.13 0 0;
+    --popover-foreground: 0.92 0.02 200;
+    --primary: 0.78 0.18 195;
+    --primary-foreground: 0.08 0 0;
+    --secondary: 0.15 0 0;
+    --secondary-foreground: 0.85 0.02 200;
+    --muted: 0.14 0 0;
+    --muted-foreground: 0.55 0.03 200;
+    --accent: 0.72 0.22 145;
+    --accent-foreground: 0.08 0 0;
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.22 0.03 200;
+    --input: 0.18 0.02 200;
+    --ring: 0.78 0.18 195;
+    --chart-1: 0.78 0.18 195;
+    --chart-2: 0.72 0.22 145;
+    --chart-3: 0.65 0.2 280;
+    --chart-4: 0.75 0.18 60;
+    --chart-5: 0.62 0.22 25;
+    --sidebar: 0.10 0 0;
+    --sidebar-foreground: 0.85 0.02 200;
+    --sidebar-primary: 0.78 0.18 195;
+    --sidebar-primary-foreground: 0.08 0 0;
+    --sidebar-accent: 0.15 0.02 200;
+    --sidebar-accent-foreground: 0.85 0.02 200;
+    --sidebar-border: 0.20 0.03 200;
+    --sidebar-ring: 0.78 0.18 195;
+    --neon-cyan: oklch(0.78 0.18 195);
+    --neon-green: oklch(0.72 0.22 145);
+    --neon-glow: 0 0 10px oklch(0.78 0.18 195 / 0.6), 0 0 20px oklch(0.78 0.18 195 / 0.3);
+    --neon-green-glow: 0 0 10px oklch(0.72 0.22 145 / 0.6), 0 0 20px oklch(0.72 0.22 145 / 0.3);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: oklch(0.10 0 0);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.25 0.05 195);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.78 0.18 195);
+  }
+}
+
+@layer utilities {
+  .neon-text {
+    color: oklch(0.78 0.18 195);
+    text-shadow: var(--neon-glow);
+  }
+
+  .neon-green-text {
+    color: oklch(0.72 0.22 145);
+    text-shadow: var(--neon-green-glow);
+  }
+
+  .neon-border {
+    border-color: oklch(0.78 0.18 195);
+    box-shadow: 0 0 8px oklch(0.78 0.18 195 / 0.4);
+  }
+
+  .neon-green-border {
+    border-color: oklch(0.72 0.22 145);
+    box-shadow: 0 0 8px oklch(0.72 0.22 145 / 0.4);
+  }
+
+  .font-orbitron {
+    font-family: 'Orbitron', monospace;
+  }
+
+  .font-mono-tech {
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .glass-panel {
+    background: oklch(0.11 0.01 200 / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(0.25 0.04 200 / 0.5);
+  }
+
+  .scan-line {
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      oklch(0.78 0.18 195 / 0.03) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+
+  .typing-cursor::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+    color: oklch(0.78 0.18 195);
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes pulse-neon {
+    0%, 100% { box-shadow: 0 0 5px oklch(0.78 0.18 195 / 0.4); }
+    50% { box-shadow: 0 0 20px oklch(0.78 0.18 195 / 0.8), 0 0 40px oklch(0.78 0.18 195 / 0.4); }
+  }
+
+  .pulse-neon {
+    animation: pulse-neon 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.3s ease-out forwards;
+  }
+
+  @keyframes matrix-rain {
+    0% { transform: translateY(-100%); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+}

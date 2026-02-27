@@ -1,0 +1,148 @@
+{
+  "kind": "build_request",
+  "title": "LEOAI - Dark AI Chat App with Login Security",
+  "projectName": "LEOAI",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Apply a dark black visual theme across the entire app with the name 'LEOAI' prominently displayed. Use deep black backgrounds (#0a0a0a, #111111), bright accent colors (cyan or green neon tones), modern monospace or futuristic typography, and a consistent layout with a sidebar, header, and main content area.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "make the app Background Dark Black"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App background is deep black throughout all pages",
+        "LEOAI logo/name is visible in the header",
+        "Accent colors are consistently applied to buttons and interactive elements",
+        "Layout includes sidebar and main content area"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a login screen that is shown before any other content. The login form must have a username field and a password field. Access is only granted when the user enters username 'Leosebastin2009' and password 'Leo@8941'. Show an error message on invalid credentials. Store the authenticated session in frontend state so the user stays logged in during the session.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Add User name: Leosebastin2009 password: Leo@8941",
+          "Without allowing The Ai No access the system",
+          "If anyone use the app Need permission And Password Verification"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Login screen is shown on initial load before any app content",
+        "Correct credentials (Leosebastin2009 / Leo@8941) grant access",
+        "Incorrect credentials show a clear error message",
+        "App content is completely hidden until authenticated",
+        "Logout option is available once logged in"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build an AI chat interface as the main content area. The interface must have a message history display (scrollable), a text input field at the bottom for user queries, and a send button. The chat must simulate AI responses for general questions, coding help, math, and app creation ideas. Responses are generated locally in the frontend using a rule-based or template response system (no external AI API).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "app have Artificial intelligence",
+          "It contains Full of any search",
+          "All of mathematics,codes, answers,app creations,all of the details"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Chat message history is displayed in a scrollable area",
+        "User can type a query and receive a simulated AI response",
+        "Responses cover categories: coding, math, general knowledge, app ideas",
+        "Send button and Enter key both submit messages",
+        "Messages are visually differentiated between user and AI"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a Description/Idea input column or panel in the main interface. This panel allows the user to write and save a description or idea note. The content should be stored in Motoko backend stable storage tied to the authenticated session. The panel must be clearly labeled and editable.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Put Description column have this app",
+          "All editable option enable this ai app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A description/idea panel is visible in the main interface",
+        "User can type, edit, and save text content in the panel",
+        "Saved content persists across page refreshes via backend",
+        "Panel is clearly labeled 'Description / Ideas'"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add an Account Manager section accessible from the sidebar. This section displays the logged-in user's profile (username: Leosebastin2009), and shows app usage stats (e.g., number of queries sent). Include a logout button in this section.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "add my account manager option"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Account Manager is accessible from the sidebar navigation",
+        "Displays username 'Leosebastin2009'",
+        "Shows a count of queries or sessions",
+        "Logout button is present and functional"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Persist user-submitted descriptions/ideas and query count in the Motoko backend using stable storage. Expose update and read query functions for the frontend to call.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "All editable option enable this ai app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores description text in stable variable",
+        "Backend stores a query counter in stable variable",
+        "Frontend can read and update the description via canister calls",
+        "Frontend can increment and read the query count"
+      ]
+    }
+  ],
+  "constraints": [
+    "App must show login screen before any content is accessible",
+    "Only the hardcoded credentials (Leosebastin2009 / Leo@8941) grant access — no registration flow",
+    "No external AI API integrations (OpenAI, etc.) — AI responses must be simulated client-side",
+    "Background must remain dark black throughout all screens"
+  ],
+  "nonGoals": [
+    "Real-time web search or live internet browsing",
+    "Actual AI/LLM integration with external APIs",
+    "Multi-user registration or user management system",
+    "Mobile app or native application",
+    "Email or SMS notifications"
+  ],
+  "imageRequirements": {
+    "required": [
+      "LEOAI futuristic neon logo with glowing cyan text on black background (leoai-logo.dim_400x120.png)"
+    ],
+    "edits": []
+  }
+}

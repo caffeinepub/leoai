@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "LEOAI - A dark-themed AI chat app with login security, search engine, AI chat interface, description/idea input column, and account manager. Username: Leosebastin2009, Password: Leo@8941.",
+  "architectural_notes": [
+    "App name: LEOAI",
+    "Background must be dark black themed",
+    "Security: no AI/system access without owner consent; all features locked behind login"
+  ],
+  "known_issues": [
+    "App generation has failed twice — request may be too complex for a single build attempt"
+  ],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- LEOAI futuristic neon logo with glowing cyan text on black background (leoai-logo.dim_400x120.png)",
+  "existing_features": [
+    {
+      "id": "feature-apply-a-dark-black-visual-theme-across-the-entire-app-with-the-name-leoai-prominently-displayed-use-deep-black-backgrounds-0a0a0a-111111-bright-accent-colors-cyan-or-green-neon-tones-modern-monospace-or-futuristic-typography-and-a-consistent-layout-with-a-sidebar-header-and-main-content-area",
+      "title": "Apply a dark black visual theme across the entire app with the name 'LEOAI' prominently displayed. Use deep black backgrounds (#0a0a0a, #111111), bright accent colors (cyan or green neon tones), modern monospace or futuristic typography, and a consistent layout with a sidebar, header, and main content area.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-login-screen-that-is-shown-before-any-other-content-the-login-form-must-have-a-username-field-and-a-password-field-access-is-only-granted-when-the-user-enters-username-leosebastin2009-and-password-leo-8941-show-an-error-message-on-invalid-credentials-store-the-authenticated-session-in-frontend-state-so-the-user-stays-logged-in-during-the-session",
+      "title": "Implement a login screen that is shown before any other content. The login form must have a username field and a password field. Access is only granted when the user enters username 'Leosebastin2009' and password 'Leo@8941'. Show an error message on invalid credentials. Store the authenticated session in frontend state so the user stays logged in during the session.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-ai-chat-interface-as-the-main-content-area-the-interface-must-have-a-message-history-display-scrollable-a-text-input-field-at-the-bottom-for-user-queries-and-a-send-button-the-chat-must-simulate-ai-responses-for-general-questions-coding-help-math-and-app-creation-ideas-responses-are-generated-locally-in-the-frontend-using-a-rule-based-or-template-response-system-no-external-ai-api",
+      "title": "Build an AI chat interface as the main content area. The interface must have a message history display (scrollable), a text input field at the bottom for user queries, and a send button. The chat must simulate AI responses for general questions, coding help, math, and app creation ideas. Responses are generated locally in the frontend using a rule-based or template response system (no external AI API).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-description-idea-input-column-or-panel-in-the-main-interface-this-panel-allows-the-user-to-write-and-save-a-description-or-idea-note-the-content-should-be-stored-in-motoko-backend-stable-storage-tied-to-the-authenticated-session-the-panel-must-be-clearly-labeled-and-editable",
+      "title": "Add a Description/Idea input column or panel in the main interface. This panel allows the user to write and save a description or idea note. The content should be stored in Motoko backend stable storage tied to the authenticated session. The panel must be clearly labeled and editable.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-account-manager-section-accessible-from-the-sidebar-this-section-displays-the-logged-in-user-s-profile-username-leosebastin2009-and-shows-app-usage-stats-e-g-number-of-queries-sent-include-a-logout-button-in-this-section",
+      "title": "Add an Account Manager section accessible from the sidebar. This section displays the logged-in user's profile (username: Leosebastin2009), and shows app usage stats (e.g., number of queries sent). Include a logout button in this section.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Dark black themed UI for LEOAI app",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Login screen with username/password security verification (Leosebastin2009 / Leo@8941)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "AI-powered chat interface with world search capability",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Description/idea input column in the app",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Account manager option for the app owner",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Permission and password verification required for any user access",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Web-connected search engine with IDE code support, math, answers, and app creation features",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Persist user-submitted descriptions/ideas and query count in the Motoko backend using stable storage. Expose update and read query functions for the frontend to call.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "LEOAI",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

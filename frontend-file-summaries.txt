@@ -1,0 +1,15 @@
+{
+  "frontend/src/index.css": "Global styles with dark black OKLCH color system, neon cyan/green accent tokens, Orbitron/Share Tech Mono/Inter font imports, custom scrollbar, neon glow utilities, and animation keyframes for the LEOAI theme.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with Orbitron/mono-tech font families, neon color tokens, custom box shadows for neon glow effects, and neon-pulse animation.",
+  "frontend/src/contexts/AuthContext.tsx": "React context providing authentication state with hardcoded credential validation (Leosebastin2009/Leo@8941), login/logout functions, and username tracking.",
+  "frontend/src/utils/aiSimulator.ts": "Client-side rule-based AI response generator that detects query categories (coding, math, app-ideas, general/search, greetings) and returns formatted markdown-style responses with code examples.",
+  "frontend/src/hooks/useChat.ts": "Custom hook managing chat message history, AI typing simulation with delay, message sending via the AI simulator, and chat clearing functionality.",
+  "frontend/src/hooks/useQueryStats.ts": "Custom hook tracking session query count, session start time, and computing human-readable session duration.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching and saving the user's description/ideas to the Motoko backend canister with proper cache invalidation.",
+  "frontend/src/components/LoginScreen.tsx": "Full-screen dark login page with LEOAI branding, username/password fields with show/hide toggle, credential validation, error display, and futuristic neon styling.",
+  "frontend/src/components/ChatInterface.tsx": "Main AI chat component with scrollable message history, markdown/code block rendering with copy buttons, typing indicator, auto-resizing textarea input, and Enter-to-send support.",
+  "frontend/src/components/DescriptionPanel.tsx": "Editable description/ideas panel that loads from and saves to the blockchain backend, with unsaved-changes indicator and neon-styled save button.",
+  "frontend/src/components/AccountManager.tsx": "Account manager view displaying username, session statistics (query count, duration, start time), security status indicators, and a logout button.",
+  "frontend/src/components/Layout.tsx": "Main authenticated app shell with collapsible sidebar navigation (Chat/Ideas/Account), top header with LEOAI branding and status indicators, content area routing between views, and footer with attribution.",
+  "frontend/src/App.tsx": "Root app component wrapping everything in AuthProvider and conditionally rendering LoginScreen or Layout based on authentication state."
+}

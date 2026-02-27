@@ -1,0 +1,84 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-26T18:53:03.362Z",
+  "summary": "The diff implements most of the requested LEOAI dark AI chat app requirements. The frontend covers dark theming, login screen with hardcoded credentials, AI chat with simulated responses, description/ideas panel, account manager with stats and logout, and the Motoko backend stores descriptions. However, the backend is missing the query counter (REQ-6), and the query count is only tracked in frontend state without backend persistence. The backend also lacks stable variable declarations.",
+  "missing_requirements": [
+    {
+      "id": "REQ-6",
+      "requirement": "Backend stores a query counter in stable variable; Frontend can increment and read the query count",
+      "reason": "The backend (backend/main.mo) only exposes saveDescription and getDescription. There is no query counter variable, no incrementQueryCount function, and no getQueryCount function. The query count is only tracked in frontend state via useQueryStats.ts with no backend persistence.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueryStats.ts",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Backend stores description text and query counter in stable storage using stable variables",
+      "reason": "The backend uses Map.empty which is not a stable variable declaration in Motoko. There are no 'stable var' declarations visible in the backend code, meaning data will not persist across canister upgrades as required.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity (ICP) authentication integration via AuthClient and useInternetIdentity hook",
+      "reason": "The build request explicitly requires only hardcoded credential login with no external auth integrations. The diff includes a full InternetIdentityProvider, AuthClient setup, and useInternetIdentity hook which were not requested.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "ICP canister actor pattern with useActor hook using Internet Identity principal for backend calls",
+      "reason": "The actor is wired through Internet Identity principal-based authentication rather than the app's custom login session, which was not requested.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    },
+    {
+      "description": "Copy-to-clipboard button for code blocks in chat messages",
+      "reason": "This feature was not mentioned in the build request for the chat interface. It is an addition not specified in any requirement or acceptance criterion.",
+      "evidence": [
+        "frontend/src/components/ChatInterface.tsx"
+      ]
+    },
+    {
+      "description": "Login attempt counter displayed in error messages",
+      "reason": "The build request only asks for a clear error message on invalid credentials. Counting and displaying the number of failed attempts was not requested.",
+      "evidence": [
+        "frontend/src/components/LoginScreen.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.82,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AccountManager.tsx",
+    "frontend/src/components/ChatInterface.tsx",
+    "frontend/src/components/DescriptionPanel.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/LoginScreen.tsx",
+    "frontend/src/contexts/AuthContext.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useChat.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useQueryStats.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/aiSimulator.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

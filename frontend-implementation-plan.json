@@ -1,0 +1,154 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "LEOAI - Dark AI Chat App with Login Security",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Apply dark black theme with LEOAI branding, futuristic typography, and consistent layout including sidebar and header",
+      "acceptanceCriteria": [
+        "App background is deep black throughout all pages",
+        "LEOAI logo/name is visible in the header",
+        "Accent colors are consistently applied to buttons and interactive elements",
+        "Layout includes sidebar and main content area"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with dark black backgrounds (#0a0a0a, #111111), bright cyan/green neon accent colors, and futuristic monospace typography. Define CSS custom properties for consistent theming across the app."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure Tailwind theme with dark black color palette, neon accent colors (cyan/green), and extend with custom futuristic font families. Set dark mode defaults."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component with sidebar navigation, header displaying LEOAI branding with the generated logo image at frontend/public/assets/generated/leoai-logo.dim_400x120.png, and main content area. Use dark black backgrounds and neon accents throughout."
+        },
+        {
+          "path": "frontend/public/assets/generated/leoai-logo.dim_400x120.png",
+          "operation": "create",
+          "description": "Wire the generated LEOAI futuristic neon logo image into the app as a static asset. This image will be displayed in the header of the Layout component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement login screen with hardcoded credentials (Leosebastin2009/Leo@8941), session state management, and logout capability",
+      "acceptanceCriteria": [
+        "Login screen is shown on initial load before any app content",
+        "Correct credentials (Leosebastin2009 / Leo@8941) grant access",
+        "Incorrect credentials show a clear error message",
+        "App content is completely hidden until authenticated",
+        "Logout option is available once logged in"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/contexts/AuthContext.tsx",
+          "operation": "create",
+          "description": "Create authentication context to manage login state throughout the app. Store authenticated session in React state with username and login status. Provide login and logout functions."
+        },
+        {
+          "path": "frontend/src/components/LoginScreen.tsx",
+          "operation": "create",
+          "description": "Create login screen component with username and password fields. Validate credentials against hardcoded values (Leosebastin2009/Leo@8941). Display error message on invalid credentials. Use dark theme styling with neon accents."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap app with AuthContext provider. Conditionally render LoginScreen when not authenticated, or the main Layout with protected content when authenticated. Ensure no app content is accessible before login."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build AI chat interface with message history, input field, send button, and frontend-simulated AI responses for coding, math, general knowledge, and app ideas",
+      "acceptanceCriteria": [
+        "Chat message history is displayed in a scrollable area",
+        "User can type a query and receive a simulated AI response",
+        "Responses cover categories: coding, math, general knowledge, app ideas",
+        "Send button and Enter key both submit messages",
+        "Messages are visually differentiated between user and AI"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ChatInterface.tsx",
+          "operation": "create",
+          "description": "Create main chat interface component with scrollable message history display, text input field, and send button. Handle message submission via button click and Enter key. Display user and AI messages with visual differentiation using dark theme colors."
+        },
+        {
+          "path": "frontend/src/utils/aiSimulator.ts",
+          "operation": "create",
+          "description": "Create frontend rule-based AI response simulator. Implement template responses for categories: coding help, mathematics, general knowledge, and app creation ideas. Use keyword matching and pattern recognition to generate appropriate responses."
+        },
+        {
+          "path": "frontend/src/hooks/useChat.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage chat state including message history, sending messages, and triggering AI responses via the simulator. Track message timestamps and user/AI roles."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add Description/Ideas panel with editable content stored in Motoko backend stable storage",
+      "acceptanceCriteria": [
+        "A description/idea panel is visible in the main interface",
+        "User can type, edit, and save text content in the panel",
+        "Saved content persists across page refreshes via backend",
+        "Panel is clearly labeled 'Description / Ideas'"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/DescriptionPanel.tsx",
+          "operation": "create",
+          "description": "Create description/ideas panel component with labeled textarea for user input. Include save button to persist content. Fetch existing description on mount using backend getDescription method. Call backend saveDescription method on save action. Style with dark theme."
+        },
+        {
+          "path": "frontend/src/hooks/useDescription.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage description state and backend interactions. Handle fetching description via getDescription() and saving via saveDescription(). Provide loading and error states."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Integrate DescriptionPanel into the main layout. Position it as a visible panel alongside the chat interface in the main content area."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add Account Manager section in sidebar showing username, query count, and logout button",
+      "acceptanceCriteria": [
+        "Account Manager is accessible from the sidebar navigation",
+        "Displays username 'Leosebastin2009'",
+        "Shows a count of queries or sessions",
+        "Logout button is present and functional"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AccountManager.tsx",
+          "operation": "create",
+          "description": "Create Account Manager component displaying logged-in username (Leosebastin2009), query count statistics, and logout button. Retrieve username from AuthContext and query count from local state. Style with dark theme and neon accents."
+        },
+        {
+          "path": "frontend/src/hooks/useQueryStats.ts",
+          "operation": "create",
+          "description": "Create custom hook to track and manage query count statistics. Increment count on each chat message submission. Store count in local state during session."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Add navigation link to Account Manager in the sidebar. Wire AccountManager component as a navigable route in the app."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for Account Manager page within the authenticated Layout. Ensure routing configuration includes path to AccountManager component."
+        }
+      ]
+    }
+  ]
+}
